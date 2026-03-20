@@ -1,0 +1,35 @@
+socket.io is event driven
+
+io => server
+socket => single user
+
+on => listen the event
+emit => fire the event
+
+
+
+Socket.IO Emit Methods Explained
+
+1.  socket.emit() 
+
+Sends a message only to the current client (the one who triggered the event).
+Example: socket.emit(“reply”, “Hello you!”);
+Meaning: Only the same user who sent the message gets this response.
+Use case: Private response, acknowledgement message.
+
+2.  socket.broadcast.emit() 
+
+Sends a message to all clients EXCEPT the sender.
+Example: socket.broadcast.emit(“message”, “A user joined”);
+Meaning: Every connected client gets it except the one who triggered it.
+Use case: Chat apps, notifications to others.
+
+3.  io.emit() 
+Sends a message to ALL clients including the sender.
+Example: io.emit(“message”, “Hello everyone”);
+Meaning: Everyone gets it including the sender.
+Use case: Global announcements, broadcast updates.
+
+Summary:
+socket.emit() -> Only sender socket.broadcast.emit() -> Everyone except
+sender io.emit() -> Everyone (including sender)
